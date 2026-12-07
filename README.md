@@ -6,6 +6,8 @@
 - **Course:** IMS566 - Advanced Web Design Development and Content Management
 - **Assessment:** Individual Assignment (20%)
 - **Browser Compatibility:** Google Chrome (Desktop & Mobile Responsive)
+- **Live Website (GitHub Pages):** https://2024828198-beep.github.io/e-Tugasan-/
+- **GitHub Repository:** https://github.com/2024828198-beep/e-Tugasan-
 
 ---
 
