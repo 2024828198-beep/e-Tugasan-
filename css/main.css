@@ -1,0 +1,494 @@
+/* Gaya utama portal e-Tugasan (Tema Purple UiTM & Dark Mode) */
+
+:root {
+    --uitm-purple-dark: #381354;
+    --uitm-purple: #4B1D70;
+    --uitm-purple-mid: #6D28D9;
+    --uitm-purple-soft: #F3E8FF;
+    --uitm-gold: #D97706;
+    --uitm-gold-light: #FEF3C7;
+
+    --bg-page: #F6F5FA;
+    --bg-card: #FFFFFF;
+    --bg-subtle: #F1EFF8;
+    --text-primary: #1E1B2E;
+    --text-secondary: #645F78;
+    --border-line: #E3DFEE;
+    --shadow-card: 0 4px 18px rgba(75, 29, 112, 0.05);
+}
+
+[data-theme="dark"] {
+    --uitm-purple-dark: #1E1030;
+    --uitm-purple: #2D1646;
+    --uitm-purple-mid: #8B5CF6;
+    --uitm-purple-soft: rgba(139, 92, 246, 0.18);
+    --uitm-gold: #F59E0B;
+    --uitm-gold-light: rgba(245, 158, 11, 0.16);
+
+    --bg-page: #12101B;
+    --bg-card: #1C1929;
+    --bg-subtle: #252136;
+    --text-primary: #F3F1FA;
+    --text-secondary: #A6A0BE;
+    --border-line: #312C46;
+    --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.32);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Susun atur halaman login & daftar */
+.login-shell {
+    background: radial-gradient(circle at top right, #6D28D9 0%, #4B1D70 48%, #270D3D 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.auth-box {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border-radius: 1.15rem;
+    overflow: hidden;
+    box-shadow: 0 22px 48px rgba(15, 7, 28, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    max-width: 940px;
+    width: 100%;
+}
+
+.auth-side-banner {
+    background: linear-gradient(155deg, #4B1D70 0%, #31104D 100%);
+    color: #FFFFFF;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.gold-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(251, 191, 36, 0.16);
+    color: #FCD34D;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+/* Navigasi atas (Sticky Top Navbar) */
+.uitm-navbar {
+    background: linear-gradient(90deg, var(--uitm-purple-dark) 0%, var(--uitm-purple) 60%, #5B21B6 100%);
+    box-shadow: 0 4px 16px rgba(35, 12, 56, 0.22);
+    padding: 0.65rem 0;
+    border-bottom: 3px solid #F59E0B;
+}
+
+.uitm-navbar .navbar-brand {
+    color: #FFFFFF;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.uitm-nav-link {
+    color: rgba(255, 255, 255, 0.82) !important;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.5rem 0.95rem !important;
+    border-radius: 0.6rem;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.uitm-nav-link:hover {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.uitm-nav-link.active {
+    color: #270D3D !important;
+    background: #FBBF24;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(251, 191, 36, 0.32);
+}
+
+/* Butang tukar bahasa & tema gelap */
+.lang-toggle-box {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    padding: 2px;
+}
+
+.lang-toggle-box.on-surface {
+    background: var(--bg-subtle);
+    border-color: var(--border-line);
+}
+
+.btn-lang {
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.24rem 0.62rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.lang-toggle-box.on-surface .btn-lang {
+    color: var(--text-secondary);
+}
+
+.btn-lang.active {
+    background: #FFFFFF;
+    color: #4B1D70;
+}
+
+.lang-toggle-box.on-surface .btn-lang.active {
+    background: #6D28D9;
+    color: #FFFFFF;
+}
+
+.btn-theme-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+    color: #FDE68A;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.btn-theme-icon:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.btn-theme-icon.on-surface {
+    background: var(--bg-subtle);
+    border-color: var(--border-line);
+    color: var(--text-primary);
+}
+
+/* Kad permukaan, KPI & komponen borang */
+.page-header-strip {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-line);
+    padding: 1.25rem 0;
+    margin-bottom: 1.5rem;
+}
+
+.card-panel {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-line);
+    border-radius: 0.95rem;
+    box-shadow: var(--shadow-card);
+}
+
+.stat-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-line);
+    border-radius: 0.95rem;
+    padding: 1.2rem 1.3rem;
+    box-shadow: var(--shadow-card);
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--uitm-purple-mid);
+}
+
+.stat-card.accent-gold::before { background: #F59E0B; }
+.stat-card.accent-green::before { background: #10B981; }
+.stat-card.accent-red::before { background: #EF4444; }
+
+.stat-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.stat-value {
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text-primary);
+}
+
+/* Butang ungu tema UiTM */
+.btn-uitm {
+    background-color: #5B21B6;
+    border-color: #5B21B6;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.btn-uitm:hover, .btn-uitm:focus {
+    background-color: #4B1D70;
+    border-color: #4B1D70;
+    color: #FFFFFF;
+}
+
+.btn-outline-uitm {
+    border: 1px solid #6D28D9;
+    color: #6D28D9;
+    background: transparent;
+    font-weight: 500;
+}
+
+[data-theme="dark"] .btn-outline-uitm {
+    border-color: #A78BFA;
+    color: #C4B5FD;
+}
+
+.btn-outline-uitm:hover {
+    background-color: #5B21B6;
+    border-color: #5B21B6;
+    color: #FFFFFF;
+}
+
+/* Jadual & lencana status */
+.table-portal {
+    color: var(--text-primary);
+    margin-bottom: 0;
+}
+
+.table-portal thead th {
+    background-color: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--border-line);
+    padding: 0.85rem 1rem;
+}
+
+.table-portal tbody td {
+    padding: 0.9rem 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border-line);
+    background-color: transparent;
+    color: var(--text-primary);
+}
+
+.badge-course {
+    background-color: var(--uitm-purple-soft);
+    color: #5B21B6;
+    font-weight: 600;
+    padding: 0.32rem 0.65rem;
+    border-radius: 0.45rem;
+    font-size: 0.76rem;
+}
+
+[data-theme="dark"] .badge-course {
+    color: #DDD6FE;
+}
+
+.status-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+}
+
+.status-tag.ontime { background: rgba(16, 185, 129, 0.14); color: #059669; }
+.status-tag.late { background: rgba(245, 158, 11, 0.16); color: #D97706; }
+.status-tag.missing { background: rgba(239, 68, 68, 0.14); color: #DC2626; }
+.status-tag.active { background: rgba(16, 185, 129, 0.14); color: #059669; }
+.status-tag.closed { background: rgba(100, 116, 139, 0.18); color: #64748B; }
+
+[data-theme="dark"] .status-tag.ontime { color: #34D399; }
+[data-theme="dark"] .status-tag.late { color: #FBBF24; }
+[data-theme="dark"] .status-tag.missing { color: #F87171; }
+[data-theme="dark"] .status-tag.closed { color: #94A3B8; }
+
+/* Sokongan Dark Mode untuk input Bootstrap & Modal */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select,
+[data-theme="dark"] .input-group-text {
+    background-color: #252136;
+    border-color: #3B3554;
+    color: #F3F1FA;
+}
+
+[data-theme="dark"] .form-control::placeholder {
+    color: #857F9E;
+}
+
+[data-theme="dark"] .modal-content {
+    background-color: #1C1929;
+    color: #F3F1FA;
+    border: 1px solid #312C46;
+}
+
+[data-theme="dark"] .modal-header,
+[data-theme="dark"] .modal-footer {
+    border-color: #312C46;
+    background-color: #221E32 !important;
+}
+
+[data-theme="dark"] .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+[data-theme="dark"] .text-dark {
+    color: #F3F1FA !important;
+}
+
+[data-theme="dark"] .text-muted {
+    color: #A6A0BE !important;
+}
+
+[data-theme="dark"] .bg-light {
+    background-color: #252136 !important;
+}
+
+/* Pastikan tetingkap modal panjang sentiasa boleh skrol pada skrin laptop */
+.modal-dialog-scrollable {
+    height: calc(100% - 2rem);
+    max-height: calc(100vh - 2rem);
+    margin: 1rem auto;
+}
+
+.modal-dialog-scrollable .modal-content {
+    max-height: calc(100vh - 2rem);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.modal-dialog-scrollable .modal-header,
+.modal-dialog-scrollable .modal-footer {
+    flex-shrink: 0;
+}
+
+.modal-dialog-scrollable .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+}
+
+/* Footer konsisten di semua halaman */
+.portal-footer {
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-line);
+    padding: 1.05rem 0;
+    margin-top: auto;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+.login-footer {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.8rem;
+    text-align: center;
+    padding: 1rem;
+}
+
+/* Helaian cetakan laporan markah A4 (Google Chrome) */
+#printSheetArea {
+    display: none;
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 12mm;
+    }
+
+    body.printing-report {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+    }
+
+    body.printing-report > *:not(#printSheetArea) {
+        display: none !important;
+    }
+
+    body.printing-report #printSheetArea {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+    }
+
+    .print-table th,
+    .print-table td {
+        border: 1px solid #1E293B;
+        padding: 0.5rem 0.65rem;
+        font-size: 0.86rem;
+        color: #000000;
+    }
+
+    .print-table th {
+        background-color: #F3E8FF !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+
+/* Gaya imej logo aplikasi & foto sepanduk halaman log masuk */
+.app-logo-badge {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 0.65rem;
+    border: 2px solid #FBBF24;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+    background-color: #270D3D;
+}
+
+.auth-banner-photo {
+    width: 100%;
+    max-height: 215px;
+    object-fit: cover;
+    border-radius: 0.85rem;
+    border: 1px solid rgba(251, 191, 36, 0.38);
+    box-shadow: 0 10px 24px rgba(10, 4, 20, 0.38);
+}
