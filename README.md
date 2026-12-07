@@ -1,8 +1,8 @@
 # e-Tugasan KPPIM - Course Assignment Submission & Grading Portal
 
 ## Student & Course Details
-- **Student Name:** [Masukkan Nama Penuh Anda]
-- **Student ID:** [Masukkan No. Pelajar UiTM]
+- **Student Name:** 	NOOR SYAHIRAH BINTI NASIR
+- **Student ID:** 2024828198
 - **Course:** IMS566 - Advanced Web Design Development and Content Management
 - **Assessment:** Individual Assignment (20%)
 - **Browser Compatibility:** Google Chrome (Desktop & Mobile Responsive)
