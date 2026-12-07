@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Senarai pengurusan tugasan kursus, tarikh akhir dan pemberat penilaian KPPIM UiTM.">
+    <meta name="author" content="Projek Individu IMS566 - Fakulti Sains Maklumat UiTM">
+    <title>Senarai Tugasan Kursus | e-Tugasan UiTM</title>
+    <link rel="icon" type="image/jpeg" href="img/logo-apps.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            prefix: 'tw-',
+            corePlugins: { preflight: false },
+            theme: {
+                extend: {
+                    colors: {
+                        uitm: { DEFAULT: '#4B1D70', mid: '#6D28D9', gold: '#F59E0B' }
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="css/main.css" rel="stylesheet">
+</head>
+<body data-auth="required" data-title-key="page_title_tasks">
+    <!-- Bar navigasi utama (Sticky Top Navbar) -->
+    <nav class="navbar navbar-expand-lg sticky-top uitm-navbar" aria-label="Navigasi Utama">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="dashboard.html">
+                <img src="img/logo-apps.jpg" alt="Logo e-Tugasan" width="42" height="42" class="app-logo-badge">
+                <div class="lh-sm">
+                    <span class="d-block fs-6 fw-bold text-white tw-tracking-tight">e-Tugasan</span>
+                    <small class="d-block text-white-50" style="font-size: 0.7rem;" data-i18n="brand_subtitle">Portal Pensyarah KPPIM</small>
+                </div>
+            </a>
+
+            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#topNavMenu" aria-controls="topNavMenu" aria-expanded="false" aria-label="Menu">
+                <i class="bi bi-list fs-3"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="topNavMenu">
+                <ul class="navbar-nav mx-auto my-2 my-lg-0 gap-1">
+                    
+                    <li class="nav-item">
+                        <a class="nav-link uitm-nav-link " href="dashboard.html">
+                            <i class="bi bi-grid-1x2-fill"></i>
+                            <span data-i18n="nav_dashboard">Papan Pemuka</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link uitm-nav-link active" href="tugasan.html">
+                            <i class="bi bi-journal-text"></i>
+                            <span data-i18n="nav_assignments">Tugasan Kursus</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link uitm-nav-link " href="serahan.html">
+                            <i class="bi bi-clipboard2-check-fill"></i>
+                            <span data-i18n="nav_submissions">Serahan & Markah</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="d-flex flex-wrap align-items-center gap-2 pt-2 pt-lg-0">
+                    <div class="lang-toggle-box" role="group" aria-label="Tukar Bahasa">
+                        <button type="button" class="btn-lang js-lang-switch active" data-lang="bm">BM</button>
+                        <button type="button" class="btn-lang js-lang-switch" data-lang="en">EN</button>
+                    </div>
+
+                    <button type="button" class="btn-theme-icon js-theme-toggle" aria-label="Tukar Mod Tema">
+                        <i class="bi bi-moon-stars-fill"></i>
+                    </button>
+
+                    <div class="d-none d-xl-block text-end text-white ms-2 me-1 lh-sm">
+                        <div class="small fw-semibold js-lect-name">Dr. Nurul Huda</div>
+                        <small class="text-white-50 js-lect-id" style="font-size: 0.7rem;">ID: 298104</small>
+                    </div>
+
+                    <button type="button" class="btn btn-sm btn-outline-light fw-medium ms-1 js-btn-logout">
+                        <i class="bi bi-box-arrow-right me-1"></i><span data-i18n="btn_logout">Log Keluar</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header-strip">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <h1 class="h4 fw-bold mb-1" data-i18n="tasks_title">Senarai Tugasan Kursus</h1>
+                <p class="text-muted small mb-0" data-i18n="tasks_subtitle">Urus maklumat tugasan, tarikh akhir penghantaran, dan pemberat markah mengikut kumpulan.</p>
+            </div>
+            <button type="button" id="btnOpenNewTask" class="btn btn-uitm tw-rounded-lg tw-shadow-sm">
+                <i class="bi bi-plus-lg me-1"></i><span data-i18n="btn_new_task">Cipta Tugasan Baru</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="container pb-5" id="tasksPageRoot">
+        <!-- Bar Carian, Tapisan Kursus & Suis Paparan Jadual/Grid -->
+        <section class="card-panel p-3 p-md-4 mb-4" aria-label="Kawalan Tapisan Tugasan">
+            <div class="row g-3 align-items-center">
+                <div class="col-lg-5">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="text" id="taskSearchInput" class="form-control" data-i18n-placeholder="ph_search_task" placeholder="Cari tajuk tugasan, kod kursus atau kumpulan...">
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <select id="taskCourseFilter" class="form-select">
+                        <option value="all" data-i18n="opt_all_courses">Semua Kod Kursus</option>
+                        <option value="IMS566">IMS566 - Advanced Web Design</option>
+                        <option value="IMS565">IMS565 - IS Project Management</option>
+                        <option value="IMS564">IMS564 - UX Design</option>
+                        <option value="IMS560">IMS560 - Advanced Database</option>
+                    </select>
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                    <select id="taskStatusFilter" class="form-select">
+                        <option value="all" data-i18n="opt_all_task_status">Semua Status Tugasan</option>
+                        <option value="active" data-i18n="opt_status_active">Dibuka (Aktif)</option>
+                        <option value="closed" data-i18n="opt_status_closed">Ditutup</option>
+                    </select>
+                </div>
+                <div class="col-lg-2 text-lg-end">
+                    <div class="btn-group btn-group-sm w-100" role="group" aria-label="Mod Paparan">
+                        <button type="button" id="btnViewTable" class="btn btn-uitm">
+                            <i class="bi bi-table me-1"></i><span data-i18n="view_table">Jadual</span>
+                        </button>
+                        <button type="button" id="btnViewGrid" class="btn btn-outline-uitm">
+                            <i class="bi bi-grid-3x3-gap me-1"></i><span data-i18n="view_grid">Kad Grid</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Paparan Jadual Tugasan -->
+        <section id="tasksTableWrap" class="card-panel overflow-hidden" aria-label="Jadual Tugasan">
+            <div class="table-responsive">
+                <table class="table table-portal align-middle">
+                    <thead>
+                        <tr>
+                            <th data-i18n="th_task_code">Kursus &amp; Kumpulan</th>
+                            <th data-i18n="th_task_title">Tajuk &amp; Arahan Tugasan</th>
+                            <th data-i18n="th_task_type">Kategori</th>
+                            <th data-i18n="th_task_weight">Pemberat</th>
+                            <th data-i18n="th_task_due">Tarikh Akhir</th>
+                            <th data-i18n="th_task_progress">Serahan</th>
+                            <th data-i18n="th_task_status">Status</th>
+                            <th class="text-end" data-i18n="th_task_action">Tindakan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tasksTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Paparan Kad Grid Tugasan -->
+        <section id="tasksGridWrap" class="row g-3 d-none" aria-label="Grid Tugasan"></section>
+    </main>
+
+    <!-- Modal Tambah / Edit Tugasan -->
+    <div class="modal fade" id="taskFormModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <form id="taskForm" class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold" id="taskModalHeading" data-i18n="mdl_task_add">Cipta Tugasan Kursus Baru</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="editTaskId">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="taskCourseInput" class="form-label small fw-semibold" data-i18n="lbl_course_code">Kod Kursus</label>
+                            <select id="taskCourseInput" class="form-select" required>
+                                <option value="IMS566">IMS566 - Advanced Web Design</option>
+                                <option value="IMS565">IMS565 - IS Project Management</option>
+                                <option value="IMS564">IMS564 - UX Design</option>
+                                <option value="IMS560">IMS560 - Advanced Database</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="taskGroupInput" class="form-label small fw-semibold" data-i18n="lbl_group_code">Kumpulan Kelas</label>
+                            <input type="text" id="taskGroupInput" class="form-control" placeholder="CDIM2625A" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="taskTitleInput" class="form-label small fw-semibold" data-i18n="lbl_task_name">Tajuk Tugasan</label>
+                            <input type="text" id="taskTitleInput" class="form-control" data-i18n-placeholder="ph_task_name" placeholder="Contoh: Laporan Kajian Kes UI/UX" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="taskCategoryInput" class="form-label small fw-semibold" data-i18n="lbl_task_cat">Jenis Penilaian</label>
+                            <select id="taskCategoryInput" class="form-select">
+                                <option value="Individu" data-i18n="cat_individual">Individu</option>
+                                <option value="Kumpulan" data-i18n="cat_group">Kumpulan</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="taskWeightInput" class="form-label small fw-semibold" data-i18n="lbl_weight_pct">Pemberat Markah (%)</label>
+                            <input type="number" min="1" max="100" step="1" id="taskWeightInput" class="form-control" value="20" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="taskDueInput" class="form-label small fw-semibold" data-i18n="lbl_due_date">Tarikh Akhir Serahan</label>
+                            <input type="date" id="taskDueInput" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="taskStatusInput" class="form-label small fw-semibold" data-i18n="lbl_task_state">Status Semasa</label>
+                            <select id="taskStatusInput" class="form-select">
+                                <option value="active" data-i18n="opt_status_active">Dibuka (Aktif)</option>
+                                <option value="closed" data-i18n="opt_status_closed">Ditutup</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label for="taskBriefInput" class="form-label small fw-semibold" data-i18n="lbl_task_brief">Arahan / Deskripsi Ringkas</label>
+                            <textarea id="taskBriefInput" rows="3" class="form-control" data-i18n-placeholder="ph_task_brief" placeholder="Nyatakan keperluan format laporan atau pautan yang perlu dihantar..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal" data-i18n="btn_cancel">Batal</button>
+                    <button type="submit" class="btn btn-uitm" data-i18n="btn_save_task">Simpan Tugasan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer konsisten di semua halaman dalaman -->
+    <footer class="portal-footer">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <strong>e-Tugasan KPPIM</strong> &bull; <span data-i18n="footer_text">Portal Pengurusan Serahan Tugasan &amp; Pemarkahan Kursus • Projek Individu IMS566</span>
+            </div>
+            <div>
+                <span class="small"><i class="bi bi-browser-chrome me-1"></i><span data-i18n="footer_browser">Dioptimumkan untuk Google Chrome</span></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/script-tugasan.js"></script>
+</body>
+</html>
